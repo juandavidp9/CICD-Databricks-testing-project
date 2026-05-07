@@ -33,13 +33,13 @@ targets:
     presets:
       name_prefix: '[testing] '
     workspace:
-      host: your-workspace-url # replace with your Workspace URL
+      host: https://adb-7405616243988469.9.azuredatabricks.net/ # replace with your Workspace URL
       root_path: /Workspace/Shared/.bundle/${bundle.name}/${bundle.target}
     permissions:
-      - service_principal_name: your-service-principal-name # update with your service principal name
+      - service_principal_name: df5fdb70-bbda-47c2-8098-25a113e38360 # update with your service principal name
         level: CAN_MANAGE
     run_as:
-      service_principal_name: your-service-principal-name # update with your service principal name
+      service_principal_name: df5fdb70-bbda-47c2-8098-25a113e38360 # update with your service principal name
 
   prod:
     mode: production
@@ -49,10 +49,10 @@ targets:
       dev_flag:
         default: false
     workspace:
-      host: your-workspace-url # replace with your Workspace URL
+      host: https://adb-7405605579625468.8.azuredatabricks.net/ # replace with your Workspace URL
       root_path: /Workspace/Shared/.bundle/${bundle.name}/${bundle.target}
     permissions:
-      - service_principal_name: your-service-principal-name # update with your service principal name
+      - service_principal_name: 6483a4d4-6845-459f-bde3-5200e0bfcdd4 # update with your service principal name
         level: CAN_MANAGE
     run_as:
-      service_principal_name: your-service-principal-name # update with your service principal name
+      service_principal_name: 6483a4d4-6845-459f-bde3-5200e0bfcdd4 # update with your service principal name
