@@ -1,3 +1,4 @@
+
 variables:
   ds3_v2_sn:
     type: "complex"
@@ -7,12 +8,8 @@ variables:
       spark_conf:
         spark.master: local[*, 4]
         spark.databricks.cluster.profile: singleNode
-      azure_attributes:
-        first_on_demand: 1
-        availability: SPOT_WITH_FALLBACK_AZURE
-        spot_bid_max_price: -1
-      node_type_id: Standard_DS3_v2
-      driver_node_type_id: Standard_DS3_v2
+      node_type_id: m5.large
+      driver_node_type_id: m5.large
       custom_tags:
         ResourceClass: SingleNode
       spark_env_vars:

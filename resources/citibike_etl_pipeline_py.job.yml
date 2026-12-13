@@ -1,7 +1,9 @@
+
 resources:
   jobs:
     citibike_etl_pipeline_py:
       name: citibike_etl_pipeline_py
+
       tasks:
         - task_key: 01_bronze_citibike
           spark_python_task:
@@ -12,7 +14,8 @@ resources:
               - "{{task.run_id}}"
               - "{{job.start_time.iso_datetime}}"
               - "${var.catalog}"
-          job_cluster_key: ds3_v2_sn
+          environment_key: default
+
         - task_key: 02_silver_citibike
           depends_on:
             - task_key: 01_bronze_citibike
@@ -24,9 +27,8 @@ resources:
               - "{{task.run_id}}"
               - "{{job.start_time.iso_datetime}}"
               - "${var.catalog}"
-          job_cluster_key: ds3_v2_sn
-          libraries:
-            - whl: ../dist/*.whl
+          environment_key: with_wheel
+
         - task_key: 03_gold_citibike_daily_ride_summary
           depends_on:
             - task_key: 02_silver_citibike
@@ -34,7 +36,8 @@ resources:
             python_file: ../citibike_etl/scripts/03_gold/03_gold_citibike_daily_ride_summary.py
             parameters:
               - "${var.catalog}"
-          job_cluster_key: ds3_v2_sn
+          environment_key: default
+
         - task_key: 03_gold_citibike_daily_station_performance
           depends_on:
             - task_key: 02_silver_citibike
@@ -42,9 +45,18 @@ resources:
             python_file: ../citibike_etl/scripts/03_gold/03_gold_citibike_daily_station_performance.py
             parameters:
               - "${var.catalog}"
-          job_cluster_key: ds3_v2_sn
-      job_clusters:
-        - job_cluster_key: ds3_v2_sn
-          new_cluster: "${var.ds3_v2_sn}"
+          environment_key: default
+
+      environments:
+        - environment_key: default
+          spec:
+            environment_version: "2"
+
+        - environment_key: with_wheel
+          spec:
+            environment_version: "2"
+            dependencies:
+              - ../dist/*.whl
+
       queue:
         enabled: true

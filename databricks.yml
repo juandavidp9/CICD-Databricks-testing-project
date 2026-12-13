@@ -1,5 +1,8 @@
+
 # This is a Databricks asset bundle definition for dab_project.
-# See https://docs.databricks.com/dev-tools/bundles/index.html for documentation.
+# Adapted from the original course configuration for AWS.
+# See https://docs.databricks.com/dev-tools/bundles/index.html
+
 bundle:
   name: dab_project
 
@@ -8,38 +11,33 @@ include:
 
 variables:
   catalog:
-    default: "citibike_dev"
+    default: "dev"
   dev_flag:
     default: true
 
 targets:
   dev:
-    # The default target uses 'mode: development' to create a development copy.
-    # - Deployed resources get prefixed with '[dev my_user_name]'
-    # - Any job schedules and triggers are paused by default.
-    # See also https://docs.databricks.com/dev-tools/bundles/deployment-modes.html.
+    # Development workspace
     mode: development
     default: true
     workspace:
-      host: your-workspace-url # replace with your Workspace URL
+      host: https://dbc-39ca9ac3-42d0.cloud.databricks.com/
 
   test:
     mode: production
     variables:
       catalog:
-        default: "citibike_test"
+        default: "test"
       dev_flag:
         default: false
     presets:
       name_prefix: '[testing] '
     workspace:
-      host: https://adb-7405616243988469.9.azuredatabricks.net/ # replace with your Workspace URL
+      host: https://dbc-41c29348-7069.cloud.databricks.com/
       root_path: /Workspace/Shared/.bundle/${bundle.name}/${bundle.target}
-    permissions:
-      - service_principal_name: df5fdb70-bbda-47c2-8098-25a113e38360 # update with your service principal name
-        level: CAN_MANAGE
-    run_as:
-      service_principal_name: df5fdb70-bbda-47c2-8098-25a113e38360 # update with your service principal name
+
+    # Configure permissions and run_as after creating
+    # the TEST service principal.
 
   prod:
     mode: production
@@ -49,10 +47,9 @@ targets:
       dev_flag:
         default: false
     workspace:
-      host: https://adb-7405605579625468.8.azuredatabricks.net/ # replace with your Workspace URL
+      # Pending PROD workspace creation
+      host: https://REPLACE-WITH-PROD-WORKSPACE-URL
       root_path: /Workspace/Shared/.bundle/${bundle.name}/${bundle.target}
-    permissions:
-      - service_principal_name: 6483a4d4-6845-459f-bde3-5200e0bfcdd4 # update with your service principal name
-        level: CAN_MANAGE
-    run_as:
-      service_principal_name: 6483a4d4-6845-459f-bde3-5200e0bfcdd4 # update with your service principal name
+
+    # Configure permissions and run_as after creating
+    # the PROD service principal.

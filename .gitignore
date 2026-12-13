@@ -6,3 +6,6 @@ __pycache__/
 scratch/**
 !scratch/README.md
 .venv*/
+.coverage
+.coverage.juan-pc.63997.XIWAlKnx
+.gitignore
