@@ -2,13 +2,17 @@
 name: CD Workflow
 
 on:
-  push:
+  workflow_run:
+    workflows: ["CI Workflow"]
+    types:
+      - completed
     branches:
       - main
 
 jobs:
   cd-deploy-test:
     name: Deploy to TEST
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     environment: test
 
