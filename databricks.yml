@@ -43,7 +43,7 @@ targets:
     mode: production
     variables:
       catalog:
-        default: "citibike_prod"
+        default: "prod"
       dev_flag:
         default: false
     workspace:
