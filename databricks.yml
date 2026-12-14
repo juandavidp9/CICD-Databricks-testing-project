@@ -48,7 +48,7 @@ targets:
         default: false
     workspace:
       # Pending PROD workspace creation
-      host: https://REPLACE-WITH-PROD-WORKSPACE-URL
+      host: https://dbc-38ed6135-9930.cloud.databricks.com/
       root_path: /Workspace/Shared/.bundle/${bundle.name}/${bundle.target}
 
     # Configure permissions and run_as after creating
